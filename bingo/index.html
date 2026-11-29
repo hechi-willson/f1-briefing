@@ -88,27 +88,22 @@ footer .legal a:hover{color:var(--muted);text-decoration:underline}
   var N = 16;
   var WIN = 'Bingo!';
   var POOL = [
-    'McLaren slow stop (3.5s)',
-    'Ferrari strategy fumble',
-    'Audi starts or finishes P11',
-    'Stroll DNF',
-    '"Super-Clipping"',
-    'Rain expected message',
-    'Max complains about the car',
-    'Red Bull radio issues',
-    'Team order',
-    'Safety Car',
-    'Virtual Safety Car',
-    'Red flag',
-    '10-second time penalty',
-    '5-second time penalty',
-    'Collision between teammates',
-    'Kimi 3x track limits',
-    'Extra formation lap',
-    // '"Wollt grad fragen"',
-    // 'Gröbl erzählt aus den 50ern',
-    '"Schatzi"',
-    'Alex widerspricht Stewards'
+    'McLaren slow stop', // True if a McLaren pit stop of 4-seconds or slower is reported by commentators (subtract penalty time if a penalty was served)
+    'Ferrari strategy fumble', // True if commentators discuss a bad strategy decision of Ferrari (counts even if not all agree)
+    'Audi starts or finishes P11', // True if any Audi driver starts on P11 or finishes on P11
+    'Stroll DNF', // True if Lance Stroll does not see the checkered flag (DNS or DNF; still counts if he retires but is classified)
+    '"Super-Clipping"', // True if the word "Super-Clipping" is mentionend at least once by any commentator
+    'Rain expected message', // True if race controll or a team radio message mentions possible rain in a few laps or minutes
+    'Max complains about the car', // True if commentators mention a radio message from Max Verstappen claiming something on his car is broken or just "bad"
+    'Team order', // True if commentators mention a team ordered their drivers to swap positions or to "not fight each other" or something similar
+    'Safety Car', // True if a Safety Car is deployed during the race or during formation lap
+    'Virtual Safety Car', // True if a Virtual Safety Car is deployed during the race
+    'Red flag', // True if the race is red-flagged (it does not matter if the race is restarted or not)
+    '10-second time penalty', // True if at least one driver is handed a 10-second time penalty by the stewards
+    '5-second time penalty', // True if at least one driver is handed a 5-second time penalty by the stewards
+    'Collision between teammates', // True if commentators mention a contact or collision between teammates
+    'Kimi 3x track limits', // True if Kimi Antonelli has 3 or more track limit violations (deleted lap times)
+    'Extra formation lap' // True if an addional formation lap before the start of the race is ordered by the race director
   ];
   var LINES = [
     [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
