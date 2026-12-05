@@ -401,7 +401,7 @@ document.addEventListener('resume',schedule);
 <button type="button" class="pz-btn" id="pz-btn" hidden aria-expanded="false" aria-label="Ansicht personalisieren: Abschnitte ein- und ausblenden, Reihenfolge ändern">Personalisieren</button>
 <h1>Abu Dhabi GP 2026 – Yas Marina</h1>
 <p class="summary">Runde 23 und Saisonfinale auf dem Yas Marina Circuit, 4. bis 6. Dezember (Ortszeit), ohne Sprint. Rennen von der Dämmerung in die Nacht, in Wien Freitag bis Sonntag vormittags und nachmittags. Antonelli und Mercedes sind bereits Weltmeister.</p>
-<p id="stand">Stand: 05.12.2026 11:14 Wien</p>
+<p id="stand">Stand: 05.12.2026 13:28 Wien</p>
 
 <!-- Session countdown: the schedule lives in the JSON block #cd-sessions below.
      Replace it for each new race weekend (ISO timestamps with UTC offset, duration in minutes). -->
@@ -566,20 +566,85 @@ document.addEventListener('resume',schedule);
 </section>
 
 <section id="longruns">
-<div class="head"><h2>Long Runs</h2><span class="cap">noch keine Daten</span></div>
-<div class="head sub"><h3>Teams</h3><span class="cap">bester Fahrer je Team</span></div>
-<p>noch keine Daten. Long-Run-Analyse folgt nach FP3.</p>
-<div class="head sub"><h3>Fahrer</h3><div class="tools"><span class="cap" id="lr-cap">noch keine Daten</span>
-<div class="seg" role="group" aria-label="Long Runs Training"><button type="button" data-lr="lr-fp1" data-cap="noch keine Daten" aria-pressed="false">FP1</button><button type="button" data-lr="lr-fp2" data-cap="noch keine Daten" aria-pressed="true">FP2</button><button type="button" data-lr="lr-fp3" data-cap="noch keine Daten" aria-pressed="false">FP3</button></div></div></div>
+<div class="head"><h2>Long Runs</h2><span class="cap">FastF1, FIA-Rennleitung</span></div>
+<div class="head sub"><h3>Teams, FP2</h3><span class="cap">bester Fahrer je Team</span></div>
+<table>
+<thead><tr><th>Rang</th><th>Team</th><th>Fahrer</th><th>Pace Ø</th><th>Abstand</th><th>Reifen</th><th>Runden</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Red Bull</td><td>Verstappen</td><td>1:29.543</td><td>–</td><td>Soft</td><td>8</td></tr>
+<tr><td>2</td><td>McLaren</td><td>Norris</td><td>1:29.830</td><td>+0.287</td><td>Soft</td><td>12</td></tr>
+<tr><td>3</td><td>Mercedes</td><td>Russell</td><td>1:30.164</td><td>+0.620</td><td>Soft</td><td>8</td></tr>
+<tr><td>4</td><td>Alpine</td><td>Colapinto</td><td>1:30.478</td><td>+0.935</td><td>Soft</td><td>8</td></tr>
+<tr><td>5</td><td>Audi</td><td>Hülkenberg</td><td>1:30.588</td><td>+1.045</td><td>Soft</td><td>5</td></tr>
+<tr><td>6</td><td>Ferrari</td><td>Hamilton</td><td>1:30.713</td><td>+1.170</td><td>Soft</td><td>7</td></tr>
+<tr><td>7</td><td>Racing Bulls</td><td>Lawson</td><td>1:30.887</td><td>+1.344</td><td>Soft</td><td>5</td></tr>
+<tr><td>8</td><td>Williams</td><td>Sainz</td><td>1:30.974</td><td>+1.431</td><td>Soft</td><td>8</td></tr>
+<tr><td>9</td><td>Haas</td><td>Bearman</td><td>1:31.597</td><td>+2.054</td><td>Medium</td><td>4</td></tr>
+<tr><td>10</td><td>Aston Martin</td><td>Alonso</td><td>1:32.088</td><td>+2.545</td><td>Soft</td><td>8</td></tr>
+<tr><td>11</td><td>Cadillac</td><td>Bottas</td><td>1:32.287</td><td>+2.743</td><td>Soft</td><td>11</td></tr>
+</tbody>
+</table>
+<div class="head sub"><h3>Fahrer</h3><div class="tools"><span class="cap" id="lr-cap">FP2, Hauptdaten</span>
+<div class="seg" role="group" aria-label="Long Runs Training"><button type="button" data-lr="lr-fp1" data-cap="FP1, grüne Strecke" aria-pressed="false">FP1</button><button type="button" data-lr="lr-fp2" data-cap="FP2, Hauptdaten" aria-pressed="true">FP2</button><button type="button" data-lr="lr-fp3" data-cap="FP3, wenige Long Runs" aria-pressed="false">FP3</button></div></div></div>
 <div class="lr" id="lr-fp1" hidden>
-<p>noch keine Daten</p>
+<table>
+<thead><tr><th>Fahrer</th><th>Team</th><th>Reifen</th><th>Runden</th><th>Alter Ø</th><th>Pace Ø</th><th>Median</th></tr></thead>
+<tbody>
+<tr><td>Sainz</td><td>Williams</td><td>Medium</td><td>8/9</td><td>7</td><td>1:30.066</td><td>1:29.997</td></tr>
+<tr><td>Antonelli</td><td>Mercedes</td><td>Soft</td><td>4/7</td><td>10</td><td>1:30.543</td><td>1:30.544</td></tr>
+<tr><td>Verstappen</td><td>Red Bull</td><td>Medium</td><td>5/7</td><td>9</td><td>1:30.653</td><td>1:30.537</td></tr>
+<tr><td>Piastri</td><td>McLaren</td><td>Medium</td><td>6/8</td><td>14</td><td>1:30.912</td><td>1:30.615</td></tr>
+<tr><td>Norris</td><td>McLaren</td><td>Medium</td><td>6/8</td><td>14</td><td>1:31.064</td><td>1:31.024</td></tr>
+<tr><td>Bortoleto</td><td>Audi</td><td>Hard</td><td>5/5</td><td>13</td><td>1:31.265</td><td>1:31.163</td></tr>
+<tr><td>Lindblad</td><td>Racing Bulls</td><td>Soft</td><td>8/8</td><td>10</td><td>1:31.266</td><td>1:31.170</td></tr>
+<tr><td>Gasly</td><td>Alpine</td><td>Soft</td><td>8/8</td><td>10</td><td>1:31.408</td><td>1:31.316</td></tr>
+<tr><td>Hülkenberg</td><td>Audi</td><td>Medium</td><td>4/6</td><td>14</td><td>1:31.878</td><td>1:31.882</td></tr>
+<tr><td>Colapinto</td><td>Alpine</td><td>Medium</td><td>4/8</td><td>12</td><td>1:31.893</td><td>1:31.857</td></tr>
+<tr><td>Lawson</td><td>Racing Bulls</td><td>Hard</td><td>3/5</td><td>14</td><td>1:32.290</td><td>1:32.243</td></tr>
+<tr><td>Bearman</td><td>Haas</td><td>Soft</td><td>4/6</td><td>9</td><td>1:32.321</td><td>1:32.273</td></tr>
+<tr><td>Pérez</td><td>Cadillac</td><td>Medium</td><td>7/7</td><td>10</td><td>1:32.914</td><td>1:32.762</td></tr>
+</tbody>
+</table>
 </div>
 <div class="lr" id="lr-fp2">
-<p>noch keine Daten</p>
+<table>
+<thead><tr><th>Fahrer</th><th>Team</th><th>Reifen</th><th>Runden</th><th>Alter Ø</th><th>Pace Ø</th><th>Median</th></tr></thead>
+<tbody>
+<tr><td>Verstappen</td><td>Red Bull</td><td>Soft</td><td>8/12</td><td>9</td><td>1:29.543</td><td>1:29.440</td></tr>
+<tr><td>Norris</td><td>McLaren</td><td>Soft</td><td>12/14</td><td>10</td><td>1:29.830</td><td>1:29.794</td></tr>
+<tr><td>Piastri</td><td>McLaren</td><td>Hard</td><td>6/9</td><td>13</td><td>1:29.980</td><td>1:29.977</td></tr>
+<tr><td>Russell</td><td>Mercedes</td><td>Soft</td><td>8/11</td><td>12</td><td>1:30.164</td><td>1:30.008</td></tr>
+<tr><td>Hadjar</td><td>Red Bull</td><td>Medium</td><td>5/6</td><td>12</td><td>1:30.425</td><td>1:30.361</td></tr>
+<tr><td>Colapinto</td><td>Alpine</td><td>Soft</td><td>8/9</td><td>12</td><td>1:30.478</td><td>1:30.552</td></tr>
+<tr><td>Hülkenberg</td><td>Audi</td><td>Soft</td><td>5/9</td><td>9</td><td>1:30.588</td><td>1:30.485</td></tr>
+<tr><td>Antonelli</td><td>Mercedes</td><td>Medium</td><td>4/7</td><td>18</td><td>1:30.600</td><td>1:30.523</td></tr>
+<tr><td>Hamilton</td><td>Ferrari</td><td>Soft</td><td>7/11</td><td>12</td><td>1:30.713</td><td>1:30.902</td></tr>
+<tr><td>Lawson</td><td>Racing Bulls</td><td>Soft</td><td>5/8</td><td>12</td><td>1:30.887</td><td>1:30.685</td></tr>
+<tr><td>Sainz</td><td>Williams</td><td>Soft</td><td>8/8</td><td>10</td><td>1:30.974</td><td>1:30.819</td></tr>
+<tr><td>Leclerc</td><td>Ferrari</td><td>Medium</td><td>3/7</td><td>13</td><td>1:30.979</td><td>1:30.775</td></tr>
+<tr><td>Gasly</td><td>Alpine</td><td>Hard</td><td>6/12</td><td>17</td><td>1:31.008</td><td>1:30.960</td></tr>
+<tr><td>Bortoleto</td><td>Audi</td><td>Medium</td><td>5/10</td><td>15</td><td>1:31.054</td><td>1:30.998</td></tr>
+<tr><td>Albon</td><td>Williams</td><td>Soft</td><td>6/8</td><td>11</td><td>1:31.489</td><td>1:31.531</td></tr>
+<tr><td>Bearman</td><td>Haas</td><td>Medium</td><td>4/8</td><td>15</td><td>1:31.597</td><td>1:31.441</td></tr>
+<tr><td>Camara</td><td>Haas</td><td>Soft</td><td>10/11</td><td>12</td><td>1:31.770</td><td>1:31.703</td></tr>
+<tr><td>Alonso</td><td>Aston Martin</td><td>Soft</td><td>8/8</td><td>10</td><td>1:32.088</td><td>1:31.888</td></tr>
+<tr><td>Bottas</td><td>Cadillac</td><td>Soft</td><td>11/12</td><td>13</td><td>1:32.287</td><td>1:32.343</td></tr>
+<tr><td>Pérez</td><td>Cadillac</td><td>Soft</td><td>12/13</td><td>12</td><td>1:32.316</td><td>1:32.239</td></tr>
+</tbody>
+</table>
 </div>
 <div class="lr" id="lr-fp3" hidden>
-<p>noch keine Daten</p>
+<table>
+<thead><tr><th>Fahrer</th><th>Team</th><th>Reifen</th><th>Runden</th><th>Alter Ø</th><th>Pace Ø</th><th>Median</th></tr></thead>
+<tbody>
+<tr><td>Albon</td><td>Williams</td><td>Medium</td><td>4/5</td><td>9</td><td>1:29.594</td><td>1:29.582</td></tr>
+</tbody>
+</table>
 </div>
+<ul>
+<li>Long Run: mind. 5 Runden am Stück auf einem Reifen, jede innerhalb 107 % der schnellsten Stintrunde. Ohne Out-, In- und gestrichene Runden; Ausreißer über Median +1,5 s raus (Verkehr). Gewertet ab 3 gültigen Runden, Team-Rang = schnellster Lauf des besten Fahrers.</li>
+<li>Runden = gewertet/gesamt im Lauf. Keine Gelb- oder SC-Phasen in den Läufen. Sprit unbekannt, keine Benzinkorrektur; Soft ist im Schnitt schneller als Medium und Hard.</li>
+</ul>
 </section>
 
 <section id="fahrer-wm">
