@@ -401,7 +401,7 @@ document.addEventListener('resume',schedule);
 <button type="button" class="pz-btn" id="pz-btn" hidden aria-expanded="false" aria-label="Ansicht personalisieren: Abschnitte ein- und ausblenden, Reihenfolge ändern">Personalisieren</button>
 <h1>Abu Dhabi GP 2026 – Yas Marina</h1>
 <p class="summary">Runde 23 und Saisonfinale auf dem Yas Marina Circuit, 4. bis 6. Dezember (Ortszeit), ohne Sprint. Rennen von der Dämmerung in die Nacht, in Wien Freitag bis Sonntag vormittags und nachmittags. Antonelli und Mercedes sind bereits Weltmeister.</p>
-<p id="stand">Stand: 06.12.2026 15:42 Wien</p>
+<p id="stand">Stand: 06.12.2026 15:43 Wien</p>
 
 <!-- Session countdown: the schedule lives in the JSON block #cd-sessions below.
      Replace it for each new race weekend (ISO timestamps with UTC offset, duration in minutes). -->
@@ -419,11 +419,55 @@ document.addEventListener('resume',schedule);
 ]
 </script>
 
-<div class="callout"><b>Saisonfinale</b>Beide Titel sind vergeben. Offen sind P3 in der Fahrer-WM (Russell, Hamilton, Norris) und P3 bei den Konstrukteuren (Red Bull und McLaren punktgleich). Live im Free-TV auf ORF 1.</div>
+<div class="callout"><b>Saisonfinale</b>Verstappen gewinnt vor Piastri und Antonelli. P3 in der Fahrer-WM an Russell, P3 bei den Konstrukteuren an McLaren mit 1 Punkt vor Red Bull (vorläufig, Untersuchung gegen Norris offen).</div>
 
 <section id="rennergebnis">
-<div class="head"><h2>Rennergebnis</h2><span class="cap">noch keine Daten</span></div>
-<p>Das Rennen startet am Sonntag um 14:00 Wien.</p>
+<div class="head"><h2>Rennergebnis</h2><span class="cap">Live-Timing, vorläufig</span></div>
+<table class="top5">
+<thead><tr><th>Pos.</th><th>Fahrer</th><th>Team</th><th>Runden</th><th>Abstand</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Verstappen</td><td>Red Bull</td><td>58</td><td>Sieger</td></tr>
+<tr><td>2</td><td>Piastri</td><td>McLaren</td><td>58</td><td>+1.672</td></tr>
+<tr><td>3</td><td>Antonelli</td><td>Mercedes</td><td>58</td><td>+2.315</td></tr>
+<tr><td>4</td><td>Norris</td><td>McLaren</td><td>58</td><td>+8.790</td></tr>
+<tr><td>5</td><td>Russell</td><td>Mercedes</td><td>58</td><td>+9.533</td></tr>
+<tr><td>6</td><td>Hamilton</td><td>Ferrari</td><td>58</td><td>+15.802</td></tr>
+<tr><td>7</td><td>Leclerc</td><td>Ferrari</td><td>58</td><td>+17.050</td></tr>
+<tr><td>8</td><td>Hadjar</td><td>Red Bull</td><td>58</td><td>+23.772</td></tr>
+<tr><td>9</td><td>Gasly</td><td>Alpine</td><td>58</td><td>+74.443</td></tr>
+<tr><td>10</td><td>Bearman</td><td>Haas</td><td>58</td><td>+83.174</td></tr>
+<tr><td>11</td><td>Colapinto</td><td>Alpine</td><td>58</td><td>+85.366</td></tr>
+<tr><td>12</td><td>Hülkenberg</td><td>Audi</td><td>58</td><td>+86.310</td></tr>
+<tr><td>13</td><td>Lawson</td><td>Racing Bulls</td><td>58</td><td>+86.852</td></tr>
+<tr><td>14</td><td>Sainz</td><td>Williams</td><td>57</td><td>1 Runde</td></tr>
+<tr><td>15</td><td>Câmara</td><td>Haas</td><td>57</td><td>1 Runde</td></tr>
+<tr><td>16</td><td>Alonso</td><td>Aston Martin</td><td>57</td><td>1 Runde</td></tr>
+<tr><td>17</td><td>Albon</td><td>Williams</td><td>57</td><td>1 Runde</td></tr>
+<tr><td>18</td><td>Stroll</td><td>Aston Martin</td><td>57</td><td>1 Runde</td></tr>
+<tr><td>19</td><td>Pérez</td><td>Cadillac</td><td>56</td><td>2 Runden</td></tr>
+<tr><td>–</td><td>Bortoleto</td><td>Audi</td><td>36</td><td>Ausfall</td></tr>
+<tr><td>–</td><td>Bottas</td><td>Cadillac</td><td>23</td><td>Ausfall</td></tr>
+<tr><td>–</td><td>Lindblad</td><td>Racing Bulls</td><td>0</td><td>Ausfall</td></tr>
+</tbody>
+</table>
+<div class="head sub"><h3>Strategien Top 3</h3><span class="cap">Live-Timing, Rundenangaben ca.</span></div>
+<table>
+<thead><tr><th>Fahrer</th><th>Stopps</th><th>Stints</th></tr></thead>
+<tbody>
+<tr><td>Verstappen</td><td>2</td><td>Soft R1–ca. 13, Medium bis R34, Soft R35–58 (24 Runden)</td></tr>
+<tr><td>Piastri</td><td>1</td><td>Soft R1–34, Medium R35–58 (24 Runden)</td></tr>
+<tr><td>Antonelli</td><td>2</td><td>Soft R1–ca. 17, Medium bis ca. R28, Soft bis R58 (ca. 30 Runden)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Runde 1: Lindblad und Gasly kollidieren in Kurve 6. Lindblad scheidet ohne gewertete Runde aus, Gasly 5 s Zeitstrafe (abgesessen).</li>
+<li>Runde 2: VSC (ca. 50 s), Doppelgelb in Sektor 15, Marshals bei Kurve 7.</li>
+<li>Bottas Ausfall nach 23 Runden in der Box, Bortoleto Ausfall nach 36 Runden.</li>
+<li>Ca. Runde 38: VSC (ca. 1,5 min), Doppelgelb in Sektor 22, Marshals bei Kurve 10. Kein Safety Car, keine rote Flagge.</li>
+<li>McLaren nach den Stopps der Konkurrenz zeitweise mit Doppelführung. Verstappen holt sich den Sieg in der Schlussphase, 1,7 s vor Piastri.</li>
+<li>5 s Zeitstrafen wegen Track Limits: Stroll und Albon (abgesessen), Lawson (nach dem Rennen addiert, Position unverändert).</li>
+<li>Nach dem Rennen offen: Norris (Kurve 6, Verlassen der Strecke mit Vorteil) und Câmara (Probestart). Eine 5-s-Strafe würde Norris hinter Russell auf P5 bringen.</li>
+</ul>
 </section>
 
 <section id="sessions">
@@ -643,14 +687,14 @@ document.addEventListener('resume',schedule);
 <table class="tipps">
 <thead><tr><th>Pos.</th><th>Quali-Tipp</th><th>Renntipp</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><span class="tk no" role="img" aria-label="falsch, echt: Hadjar" title="Echt: Hadjar">✗</span>Norris</td><td>Verstappen</td></tr>
-<tr><td>2</td><td><span class="tk no" role="img" aria-label="falsch, echt: Antonelli" title="Echt: Antonelli">✗</span>Verstappen</td><td>Hadjar</td></tr>
-<tr><td>3</td><td><span class="tk ok" role="img" aria-label="richtig">✓</span>Russell</td><td>Russell</td></tr>
-<tr><td>4</td><td><span class="tk no" role="img" aria-label="falsch, echt: Verstappen" title="Echt: Verstappen">✗</span>Piastri</td><td>Piastri</td></tr>
-<tr><td>5</td><td>–</td><td>Norris</td></tr>
-<tr><td>6</td><td>–</td><td>Antonelli</td></tr>
-<tr><td>7</td><td>–</td><td>Hamilton</td></tr>
-<tr><td>8</td><td>–</td><td>Leclerc</td></tr>
+<tr><td>1</td><td><span class="tk no" role="img" aria-label="falsch, echt: Hadjar" title="Echt: Hadjar">✗</span>Norris</td><td><span class="tk ok" role="img" aria-label="richtig">✓</span>Verstappen</td></tr>
+<tr><td>2</td><td><span class="tk no" role="img" aria-label="falsch, echt: Antonelli" title="Echt: Antonelli">✗</span>Verstappen</td><td><span class="tk no" role="img" aria-label="falsch, echt: Piastri" title="Echt: Piastri">✗</span>Hadjar</td></tr>
+<tr><td>3</td><td><span class="tk ok" role="img" aria-label="richtig">✓</span>Russell</td><td><span class="tk no" role="img" aria-label="falsch, echt: Antonelli" title="Echt: Antonelli">✗</span>Russell</td></tr>
+<tr><td>4</td><td><span class="tk no" role="img" aria-label="falsch, echt: Verstappen" title="Echt: Verstappen">✗</span>Piastri</td><td><span class="tk no" role="img" aria-label="falsch, echt: Norris" title="Echt: Norris">✗</span>Piastri</td></tr>
+<tr><td>5</td><td>–</td><td><span class="tk no" role="img" aria-label="falsch, echt: Russell" title="Echt: Russell">✗</span>Norris</td></tr>
+<tr><td>6</td><td>–</td><td><span class="tk no" role="img" aria-label="falsch, echt: Hamilton" title="Echt: Hamilton">✗</span>Antonelli</td></tr>
+<tr><td>7</td><td>–</td><td><span class="tk no" role="img" aria-label="falsch, echt: Leclerc" title="Echt: Leclerc">✗</span>Hamilton</td></tr>
+<tr><td>8</td><td>–</td><td><span class="tk no" role="img" aria-label="falsch, echt: Hadjar" title="Echt: Hadjar">✗</span>Leclerc</td></tr>
 </tbody>
 </table>
 </section>
@@ -738,27 +782,27 @@ document.addEventListener('resume',schedule);
 </section>
 
 <section id="fahrer-wm">
-<div class="head"><h2>Fahrer-WM</h2><span class="cap">nach Katar, FIA Doc 51 (Katar)</span></div>
-<div class="bars top5 pick" data-max="427">
-<div class="bar"><span><b class="pos">1</b>Antonelli</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">427</span></div>
-<div class="bar"><span><b class="pos">2</b>Verstappen</span><div class="track"><div class="fill" style="width:74.0%"></div></div><span class="v">316</span></div>
-<div class="bar"><span><b class="pos">3</b>Russell</span><div class="track"><div class="fill" style="width:66.0%"></div></div><span class="v">282</span></div>
-<div class="bar"><span><b class="pos">4</b>Hamilton</span><div class="track"><div class="fill" style="width:64.4%"></div></div><span class="v">275</span></div>
-<div class="bar"><span><b class="pos">5</b>Norris</span><div class="track"><div class="fill" style="width:64.2%"></div></div><span class="v">274</span></div>
-<div class="bar"><span><b class="pos">6</b>Leclerc</span><div class="track"><div class="fill" style="width:60.0%"></div></div><span class="v">256</span></div>
-<div class="bar"><span><b class="pos">7</b>Piastri</span><div class="track"><div class="fill" style="width:42.6%"></div></div><span class="v">182</span></div>
-<div class="bar"><span><b class="pos">8</b>Hadjar</span><div class="track"><div class="fill" style="width:29.5%"></div></div><span class="v">126</span></div>
-<div class="bar"><span><b class="pos">9</b>Lawson</span><div class="track"><div class="fill" style="width:21.3%"></div></div><span class="v">91</span></div>
-<div class="bar"><span><b class="pos">10</b>Gasly</span><div class="track"><div class="fill" style="width:12.2%"></div></div><span class="v">52</span></div>
-<div class="bar"><span><b class="pos">11</b>Lindblad</span><div class="track"><div class="fill" style="width:8.9%"></div></div><span class="v">38</span></div>
-<div class="bar"><span><b class="pos">12</b>Colapinto</span><div class="track"><div class="fill" style="width:8.2%"></div></div><span class="v">35</span></div>
-<div class="bar"><span><b class="pos">13</b>Bearman</span><div class="track"><div class="fill" style="width:5.4%"></div></div><span class="v">23</span></div>
-<div class="bar"><span><b class="pos">14</b>Bortoleto</span><div class="track"><div class="fill" style="width:3.5%"></div></div><span class="v">15</span></div>
-<div class="bar"><span><b class="pos">15</b>Hülkenberg</span><div class="track"><div class="fill" style="width:3.3%"></div></div><span class="v">14</span></div>
-<div class="bar"><span><b class="pos">16</b>Sainz</span><div class="track"><div class="fill" style="width:2.6%"></div></div><span class="v">11</span></div>
+<div class="head"><h2>Fahrer-WM</h2><span class="cap">nach Abu Dhabi, vorläufig, FIA Doc 51 (Katar) plus Rennergebnis Live-Timing</span></div>
+<div class="bars top5 pick" data-max="442">
+<div class="bar"><span><b class="pos">1</b>Antonelli</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">442</span></div>
+<div class="bar"><span><b class="pos">2</b>Verstappen</span><div class="track"><div class="fill" style="width:77.1%"></div></div><span class="v">341</span></div>
+<div class="bar"><span><b class="pos">3</b>Russell</span><div class="track"><div class="fill" style="width:66.1%"></div></div><span class="v">292</span></div>
+<div class="bar"><span><b class="pos">4</b>Norris</span><div class="track"><div class="fill" style="width:64.7%"></div></div><span class="v">286</span></div>
+<div class="bar"><span><b class="pos">5</b>Hamilton</span><div class="track"><div class="fill" style="width:64.0%"></div></div><span class="v">283</span></div>
+<div class="bar"><span><b class="pos">6</b>Leclerc</span><div class="track"><div class="fill" style="width:59.3%"></div></div><span class="v">262</span></div>
+<div class="bar"><span><b class="pos">7</b>Piastri</span><div class="track"><div class="fill" style="width:45.2%"></div></div><span class="v">200</span></div>
+<div class="bar"><span><b class="pos">8</b>Hadjar</span><div class="track"><div class="fill" style="width:29.4%"></div></div><span class="v">130</span></div>
+<div class="bar"><span><b class="pos">9</b>Lawson</span><div class="track"><div class="fill" style="width:20.6%"></div></div><span class="v">91</span></div>
+<div class="bar"><span><b class="pos">10</b>Gasly</span><div class="track"><div class="fill" style="width:12.2%"></div></div><span class="v">54</span></div>
+<div class="bar"><span><b class="pos">11</b>Lindblad</span><div class="track"><div class="fill" style="width:8.6%"></div></div><span class="v">38</span></div>
+<div class="bar"><span><b class="pos">12</b>Colapinto</span><div class="track"><div class="fill" style="width:7.9%"></div></div><span class="v">35</span></div>
+<div class="bar"><span><b class="pos">13</b>Bearman</span><div class="track"><div class="fill" style="width:5.4%"></div></div><span class="v">24</span></div>
+<div class="bar"><span><b class="pos">14</b>Bortoleto</span><div class="track"><div class="fill" style="width:3.4%"></div></div><span class="v">15</span></div>
+<div class="bar"><span><b class="pos">15</b>Hülkenberg</span><div class="track"><div class="fill" style="width:3.2%"></div></div><span class="v">14</span></div>
+<div class="bar"><span><b class="pos">16</b>Sainz</span><div class="track"><div class="fill" style="width:2.5%"></div></div><span class="v">11</span></div>
 <div class="bar"><span><b class="pos">17</b>Ocon</span><div class="track"><div class="fill" style="width:1.6%"></div></div><span class="v">7</span></div>
 <div class="bar"><span><b class="pos">18</b>Alonso</span><div class="track"><div class="fill" style="width:1.6%"></div></div><span class="v">7</span></div>
-<div class="bar"><span><b class="pos">19</b>Albon</span><div class="track"><div class="fill" style="width:1.2%"></div></div><span class="v">5</span></div>
+<div class="bar"><span><b class="pos">19</b>Albon</span><div class="track"><div class="fill" style="width:1.1%"></div></div><span class="v">5</span></div>
 <div class="bar"><span><b class="pos">20</b>Tsunoda</span><div class="track"><div class="fill" style="width:0.2%"></div></div><span class="v">1</span></div>
 <div class="bar"><span><b class="pos">21</b>Hirakawa</span><div class="track"><div class="fill" style="width:0.2%"></div></div><span class="v">1</span></div>
 <div class="bar"><span><b class="pos">22</b>Stroll</span><div class="track"><div class="fill" style="width:0.0%"></div></div><span class="v">0</span></div>
@@ -766,25 +810,25 @@ document.addEventListener('resume',schedule);
 <div class="bar"><span><b class="pos">24</b>Pérez</span><div class="track"><div class="fill" style="width:0.0%"></div></div><span class="v">0</span></div>
 <div class="bar"><span><b class="pos">25</b>Câmara</span><div class="track"><div class="fill" style="width:0.0%"></div></div><span class="v">0</span></div>
 </div>
-<p>Antonelli ist Weltmeister. Im Finale sind nur noch 25 Punkte zu holen (kein Sprint). Verstappen ist sicher Zweiter (34 Punkte vor Russell). P3 noch offen: Russell 282, Hamilton 275, Norris 274. Leclerc (256) kann Russell nicht mehr einholen. Bei Punktgleichheit entscheiden die Siege: Russell 3, Norris 3, Hamilton 1.</p>
+<p>Endstand vorläufig, bis das offizielle Ergebnis vorliegt. Antonelli ist Weltmeister, Verstappen Zweiter. P3 geht an Russell (292) vor Norris (286) und Hamilton (283). Eine mögliche 5-s-Strafe gegen Norris (P5 statt P4) ändert an der Reihenfolge nichts (Norris dann 284).</p>
 </section>
 
 <section id="konstrukteure">
-<div class="head"><h2>Konstrukteure</h2><span class="cap">nach Katar, FIA Doc 51 (Katar)</span></div>
+<div class="head"><h2>Konstrukteure</h2><span class="cap">nach Abu Dhabi, vorläufig, FIA Doc 51 (Katar) plus Rennergebnis Live-Timing</span></div>
 <div class="bars top5 pick">
-<div class="bar"><span><b class="pos">1</b>Mercedes</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">709</span></div>
-<div class="bar"><span><b class="pos">2</b>Ferrari</span><div class="track"><div class="fill" style="width:74.9%"></div></div><span class="v">531</span></div>
-<div class="bar"><span><b class="pos">3</b>Red Bull</span><div class="track"><div class="fill" style="width:64.3%"></div></div><span class="v">456</span></div>
-<div class="bar"><span><b class="pos">4</b>McLaren</span><div class="track"><div class="fill" style="width:64.3%"></div></div><span class="v">456</span></div>
-<div class="bar"><span><b class="pos">5</b>Racing Bulls</span><div class="track"><div class="fill" style="width:16.4%"></div></div><span class="v">116</span></div>
-<div class="bar"><span><b class="pos">6</b>Alpine</span><div class="track"><div class="fill" style="width:12.3%"></div></div><span class="v">87</span></div>
-<div class="bar"><span><b class="pos">7</b>Haas</span><div class="track"><div class="fill" style="width:4.4%"></div></div><span class="v">31</span></div>
-<div class="bar"><span><b class="pos">8</b>Audi</span><div class="track"><div class="fill" style="width:4.1%"></div></div><span class="v">29</span></div>
-<div class="bar"><span><b class="pos">9</b>Williams</span><div class="track"><div class="fill" style="width:2.3%"></div></div><span class="v">16</span></div>
+<div class="bar"><span><b class="pos">1</b>Mercedes</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">734</span></div>
+<div class="bar"><span><b class="pos">2</b>Ferrari</span><div class="track"><div class="fill" style="width:74.3%"></div></div><span class="v">545</span></div>
+<div class="bar"><span><b class="pos">3</b>McLaren</span><div class="track"><div class="fill" style="width:66.2%"></div></div><span class="v">486</span></div>
+<div class="bar"><span><b class="pos">4</b>Red Bull</span><div class="track"><div class="fill" style="width:66.1%"></div></div><span class="v">485</span></div>
+<div class="bar"><span><b class="pos">5</b>Racing Bulls</span><div class="track"><div class="fill" style="width:15.8%"></div></div><span class="v">116</span></div>
+<div class="bar"><span><b class="pos">6</b>Alpine</span><div class="track"><div class="fill" style="width:12.1%"></div></div><span class="v">89</span></div>
+<div class="bar"><span><b class="pos">7</b>Haas</span><div class="track"><div class="fill" style="width:4.4%"></div></div><span class="v">32</span></div>
+<div class="bar"><span><b class="pos">8</b>Audi</span><div class="track"><div class="fill" style="width:4.0%"></div></div><span class="v">29</span></div>
+<div class="bar"><span><b class="pos">9</b>Williams</span><div class="track"><div class="fill" style="width:2.2%"></div></div><span class="v">16</span></div>
 <div class="bar"><span><b class="pos">10</b>Aston Martin</span><div class="track"><div class="fill" style="width:1.0%"></div></div><span class="v">7</span></div>
 <div class="bar"><span><b class="pos">11</b>Cadillac</span><div class="track"><div class="fill" style="width:0.0%"></div></div><span class="v">0</span></div>
 </div>
-<p>Mercedes ist Konstrukteursweltmeister. Im Finale sind pro Team höchstens 43 Punkte möglich. Ferrari ist sicher Zweiter (75 Punkte vor Red Bull und McLaren). P3 noch offen: Red Bull und McLaren punktgleich mit 456, Red Bull vorn nach Siegen (4:3). P5 noch offen: Racing Bulls 29 Punkte vor Alpine. P7 noch offen: Haas 31, Audi 29.</p>
+<p>Endstand vorläufig, bis das offizielle Ergebnis vorliegt. Mercedes ist Konstrukteursweltmeister, Ferrari Zweiter. P3 an McLaren mit 1 Punkt vor Red Bull (486 zu 485). Offen: Untersuchung gegen Norris nach dem Rennen. Eine 5-s-Strafe (P5 statt P4) kostet McLaren 2 Punkte, dann wäre Red Bull Dritter. P5 Racing Bulls vor Alpine, P7 Haas vor Audi.</p>
 </section>
 
 <section id="motortausch">
