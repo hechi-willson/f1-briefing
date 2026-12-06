@@ -401,7 +401,7 @@ document.addEventListener('resume',schedule);
 <button type="button" class="pz-btn" id="pz-btn" hidden aria-expanded="false" aria-label="Ansicht personalisieren: Abschnitte ein- und ausblenden, Reihenfolge ändern">Personalisieren</button>
 <h1>Abu Dhabi GP 2026 – Yas Marina</h1>
 <p class="summary">Runde 23 und Saisonfinale auf dem Yas Marina Circuit, 4. bis 6. Dezember (Ortszeit), ohne Sprint. Rennen von der Dämmerung in die Nacht, in Wien Freitag bis Sonntag vormittags und nachmittags. Antonelli und Mercedes sind bereits Weltmeister.</p>
-<p id="stand">Stand: 06.12.2026 15:44 Wien</p>
+<p id="stand">Stand: 06.12.2026 19:50 Wien</p>
 
 <!-- Session countdown: the schedule lives in the JSON block #cd-sessions below.
      Replace it for each new race weekend (ISO timestamps with UTC offset, duration in minutes). -->
@@ -422,7 +422,7 @@ document.addEventListener('resume',schedule);
 <div class="callout"><b>Saisonfinale</b>Verstappen gewinnt vor Piastri und Antonelli. P3 in der Fahrer-WM an Russell, P3 bei den Konstrukteuren an McLaren mit 1 Punkt vor Red Bull (vorläufig, Untersuchung gegen Norris offen).</div>
 
 <section id="rennergebnis">
-<div class="head"><h2>Rennergebnis</h2><span class="cap">Live-Timing, vorläufig</span></div>
+<div class="head"><h2>Rennergebnis</h2><span class="cap">FIA Doc 56, vorläufig</span></div>
 <table class="top5">
 <thead><tr><th>Pos.</th><th>Fahrer</th><th>Team</th><th>Runden</th><th>Abstand</th></tr></thead>
 <tbody>
@@ -466,7 +466,7 @@ document.addEventListener('resume',schedule);
 <li>Ca. Runde 38: VSC (ca. 1,5 min), Doppelgelb in Sektor 22, Marshals bei Kurve 10. Kein Safety Car, keine rote Flagge.</li>
 <li>McLaren nach den Stopps der Konkurrenz zeitweise mit Doppelführung. Verstappen holt sich den Sieg in der Schlussphase, 1,7 s vor Piastri.</li>
 <li>5 s Zeitstrafen wegen Track Limits: Stroll und Albon (abgesessen), Lawson (nach dem Rennen addiert, Position unverändert).</li>
-<li>Nach dem Rennen offen: Norris (Kurve 6, Verlassen der Strecke mit Vorteil) und Câmara (Probestart). Eine 5-s-Strafe würde Norris hinter Russell auf P5 bringen.</li>
+<li>Norris 5 s Zeitstrafe (FIA Doc 62, Kurve 6): rechnerisch hinter Russell, P5 statt P4. Offizielle Endwertung steht noch aus. Câmara: keine weitere Maßnahme (Doc 60).</li>
 </ul>
 </section>
 
@@ -832,7 +832,7 @@ document.addEventListener('resume',schedule);
 </section>
 
 <section id="motortausch">
-<div class="head"><h2>Strafen</h2><span class="cap">FIA Doc 15, 26, 27, 39, 49, 50, 51</span></div>
+<div class="head"><h2>Strafen</h2><span class="cap">FIA Doc 15, 26, 27, 39, 49, 50, 51, 52, 53, 60, 62</span></div>
 <table>
 <thead><tr><th>Fahrer</th><th>Element / Vergehen</th><th>Strafe</th></tr></thead>
 <tbody>
@@ -843,6 +843,10 @@ document.addEventListener('resume',schedule);
 <tr><td>Gasly</td><td>Rennen, Kollision mit Lindblad in Kurve 7 nach Verlassen der Strecke</td><td>5 s Zeitstrafe</td></tr>
 <tr><td>Stroll</td><td>Rennen, viermal ohne Grund die Strecke verlassen (B1.8.6)</td><td>5 s Zeitstrafe</td></tr>
 <tr><td>Hadjar</td><td>Rennen, mutmaßlicher Vorteil durch Verlassen der Strecke in Kurve 7</td><td>keine weitere Maßnahme</td></tr>
+<tr><td>Lawson</td><td>Rennen, viermal ohne Grund die Strecke verlassen (B1.8.6)</td><td>5 s Zeitstrafe</td></tr>
+<tr><td>Albon</td><td>Rennen, viermal ohne Grund die Strecke verlassen (B1.8.6)</td><td>5 s Zeitstrafe</td></tr>
+<tr><td>Norris</td><td>Rennen, Kurve 6: Strecke verlassen und bleibenden Vorteil gegenüber Russell erzielt (B1.8.6)</td><td>5 s Zeitstrafe</td></tr>
+<tr><td>Câmara</td><td>Einführungsrunden, Überfahren der Boxenausgangslinie (Probestart)</td><td>keine weitere Maßnahme</td></tr>
 </tbody>
 </table>
 </section>
@@ -900,7 +904,19 @@ document.addEventListener('resume',schedule);
 <li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_final_starting_grid.pdf">Doc 48 – Final Starting Grid<span class="meta">fia.com · 06.12.26</span></a></li>
 <li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_causing_a_collision_with_car_41.pdf">Doc 49 – Infringement GAS #10 – Collision with LIN #41<span class="meta">fia.com · 06.12.26</span></a></li>
 <li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_leaving_the_track_multiple_times.pdf">Doc 50 – Infringement STR #18 – Leaving the Track<span class="meta">fia.com · 06.12.26</span></a></li>
-<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_6_-_alleged_leaving_the_track_and_gaining_an_advantage.pdf">Doc 51 – Decision HAD #6 – Alleged Track Limits Advantage<span class="meta">fia.com · 06.12.26</span></a></li></ol>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_6_-_alleged_leaving_the_track_and_gaining_an_advantage.pdf">Doc 51 – Decision HAD #6 – Alleged Track Limits Advantage<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_30_-_leaving_the_track_multiple_times.pdf">Doc 52 – Infringement LAW #30, Track Limits<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_23_-_leaving_the_track_multiple_times.pdf">Doc 53 – Infringement ALB #23, Track Limits<span class="meta">fia.com · 06.12.26</span></a></li>
+<li style="font-size:.8rem;color:#8a8a8a">Doc 54 – nicht veröffentlicht bzw. zurückgezogen</li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_summons_-_car_51_-_failing_to_follow_race_directors_instructions_-_practice_start.pdf">Doc 55 – Summons CAM #51, Practice Start<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_provisional_race_classification.pdf">Doc 56 – Provisional Race Classification<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_summons_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf">Doc 57 – Summons NOR #1, Track Limits Advantage<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_summons_-_car_63_-_leaving_the_track_and_gaining_an_advantage_by_car_1.pdf">Doc 58 – Summons RUS #63, Advantage durch Car 1<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_race_scrutineering.pdf">Doc 59 – Race Scrutineering<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_51_-_alleged_failing_to_follow_race_directors_instructions_-_practice_starts.pdf">Doc 60 – Decision CAM #51, Practice Starts<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_race_deleted_lap_times.pdf">Doc 61 – Race Deleted Lap Times<span class="meta">fia.com · 06.12.26</span></a></li>
+<li><a href="https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf">Doc 62 – Infringement NOR #1, Track Limits Advantage<span class="meta">fia.com · 06.12.26</span></a></li>
+</ol>
 </section>
 
 <footer>
