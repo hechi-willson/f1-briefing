@@ -11,7 +11,7 @@ Live: https://pushpush.live
 - Session times (toggle between Vienna and local track time)
 - Track, tyres and strategy
 - Weather per session
-- Drivers' and Constructors' Championship standings
+- World Championship ("Weltmeisterschaft"), with Drivers' and Constructors' standings
 - New FIA documents
 - Results, starting grid and race result, added throughout the weekend
 
