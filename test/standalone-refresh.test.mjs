@@ -120,7 +120,7 @@ function harness(options = {}) {
   Object.defineProperty(g, 'sessionStorage', {
     get() { storageHits.push('sessionStorage'); throw new Error('sessionStorage'); },
   });
-  vm.runInNewContext(script, g, { filename: 'pp-standalone-refresh.js' });
+  vm.runInNewContext(options.script ?? script, g, { filename: 'pp-standalone-refresh.js' });
   return {
     fetches,
     replaces,
@@ -137,6 +137,39 @@ function harness(options = {}) {
       await new Promise((r) => setImmediate(r));
     },
   };
+}
+
+function checkNavigation(n) {
+  const ids = n.sections.map((section) => section.id);
+  assert.ok(ids.length > 0);
+  assert.ok(ids.every(Boolean), 'every homepage section has an id');
+  assert.equal(new Set(ids).size, ids.length, 'section ids are unique');
+  assert.deepEqual(ids, homepageSectionIds);
+  assert.deepEqual(n.nav.map((a) => a.href), ids.map((id) => '#' + id));
+  n.nav.forEach((a, i) => {
+    assert.ok(a.exists, 'navigation target exists: ' + a.href);
+    assert.equal(a.title, n.sections[i].title);
+    assert.equal(a.label, n.sections[i].title);
+    assert.equal(a.hidden, false);
+  });
+  assert.equal(n.personalizeCount, ids.length);
+  assert.deepEqual(n.personalize.map((entry) => entry.id), ids);
+  n.personalize.forEach((entry, i) => {
+    assert.equal(entry.labels.length, 1);
+    assert.ok(entry.labels[0].startsWith(n.sections[i].title));
+  });
+  assert.equal(n.changes.length, ids.length);
+  for (const change of n.changes) {
+    assert.equal(change.off, true, change.id);
+    assert.deepEqual(change.hiddenNav, ['#' + change.id]);
+    assert.equal(change.restored, true, change.id);
+  }
+  if (ids.length > 1) {
+    const expected = ids.slice();
+    [expected[0], expected[1]] = [expected[1], expected[0]];
+    assert.deepEqual(n.movedSections, expected);
+    assert.deepEqual(n.movedNav, expected.map((id) => '#' + id));
+  }
 }
 
 function standaloneMatch(matches) {
@@ -162,11 +195,37 @@ test('published page keeps stand, personalization, weather, noindex, and legal l
   assert.doesNotMatch(script, /\blocalStorage\b|\bsessionStorage\b|serviceWorker|new Notification|navigator\.serviceWorker/);
 });
 
-test('archive copies and impressum do not contain the refresh script', () => {
+test('archive copies stay frozen and impressum does not contain the refresh script', async () => {
+  // Archive copies are unchanged copies of earlier homepages and may contain the
+  // refresh script, but that script must never check or reload outside the homepage.
   for (const file of fs.readdirSync(path.join(root, 'archiv'))) {
     const text = fs.readFileSync(path.join(root, 'archiv', file), 'utf8');
-    assert.equal(text.includes('pp-standalone-refresh'), false, file);
-    assert.equal(text.includes('pp-bust'), false, file);
+    const embedded = [...text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+      .filter((m) => /pp-standalone-refresh|pp-bust|pp-rev/.test(m[0]));
+    for (const match of embedded) {
+      for (const mode of [
+        { iosStandalone: true },
+        { matchMedia: standaloneMatch(true) },
+      ]) {
+        for (const readyState of ['loading', 'complete']) {
+          const h = harness({
+            ...mode,
+            readyState,
+            script: match[2],
+            pathname: '/archiv/' + encodeURIComponent(file),
+            standText: olderStand,
+          });
+          await openAndFlush(h);
+          h.document.dispatch('visibilitychange');
+          h.document.dispatch('resume');
+          h.window.dispatch('pageshow');
+          await h.flush();
+          assert.equal(h.fetches.length, 0, file);
+          assert.equal(h.replaces.length, 0, file);
+          assert.equal(h.storageHits.length, 0, file);
+        }
+      }
+    }
   }
   const impressum = fs.readFileSync(path.join(root, 'impressum.html'), 'utf8');
   assert.equal(impressum.includes('pp-standalone-refresh'), false);
@@ -221,7 +280,7 @@ test('normal browser, minimal-ui, and a throwing matchMedia do not fetch or relo
 });
 
 test('archive, impressum, and other paths stay frozen even when standalone', async () => {
-  for (const pathname of ['/archiv/2026-19-mexiko-mexiko-stadt.html', '/archiv/', '/impressum.html', '/favicon.ico']) {
+  for (const pathname of [...fs.readdirSync(path.join(root, 'archiv')).map((file) => '/archiv/' + encodeURIComponent(file)), '/archiv/', '/impressum.html', '/favicon.ico']) {
     const h = harness({ pathname, iosStandalone: true, matchMedia: standaloneMatch(true) });
     h.document.dispatch('DOMContentLoaded');
     h.window.dispatch('pageshow');
@@ -572,6 +631,13 @@ const IOS = `(() => {
   };
 })();`;
 
+// Prefer an archive copy that embeds the refresh script, derived from the archive itself.
+const archiveFiles = fs.readdirSync(path.join(root, 'archiv')).filter((file) => file.endsWith('.html') && file !== 'index.html').sort();
+const archiveBrowserFile = archiveFiles.find((file) => fs.readFileSync(path.join(root, 'archiv', file), 'utf8').includes('pp-standalone-refresh')) || archiveFiles[0];
+const homepageSectionIds = [...pageHtml.matchAll(/<section\b[^>]*\s+id=["']([^"']+)["'][^>]*>/g)].map((m) => m[1]);
+
+const savedView = JSON.stringify({ order: homepageSectionIds.slice(-1), hidden: homepageSectionIds.slice(0, 1) });
+
 const DISPLAY_MODE = `(() => {
   try { Object.defineProperty(Navigator.prototype, 'standalone', { configurable: true, get: () => false }); } catch (e) {}
   const orig = window.matchMedia ? window.matchMedia.bind(window) : null;
@@ -583,7 +649,58 @@ const DISPLAY_MODE = `(() => {
   };
 })();`;
 
-async function runBrowser(chrome, state, { inject = '', path: urlPath = '/', waitMs = 1200, visibility = 'visible' } = {}) {
+async function inspectPageNavigation() {
+  // Runs in the browser. Derive all expectations from the sections present on the page.
+  const sections = [...document.querySelectorAll('main > section')];
+  const nav = [...document.querySelectorAll('#bnav a')];
+  const result = {
+    sections: sections.map((section) => {
+      const heading = section.querySelector('h2');
+      return { id: section.id, title: heading ? heading.textContent.trim() : section.id };
+    }),
+    nav: nav.map((a) => {
+      const href = a.getAttribute('href') || '';
+      const target = href.startsWith('#') && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+      return { href, exists: !!target, title: a.title, label: a.getAttribute('aria-label'), hidden: a.hidden };
+    }),
+  };
+  document.getElementById('pz-btn').click();
+  result.personalize = sections.filter((section) => section.querySelectorAll('.pz-eye').length > 0).map((section) => ({
+    id: section.id,
+    labels: [...section.querySelectorAll('.pz-eye')].map((button) => button.getAttribute('aria-label')),
+  }));
+  result.personalizeCount = document.querySelectorAll('.pz-eye').length;
+  result.changes = [];
+  // The navigation synchronizes through MutationObservers.
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+  // Toggle every section in turn; the corresponding navigation link must follow.
+  for (const [i, section] of sections.entries()) {
+    const eye = section.querySelector('.pz-eye');
+    if (!eye) return;
+    eye.click();
+    await settle();
+    const off = section.classList.contains('pz-off');
+    const hiddenNav = [...document.querySelectorAll('#bnav a')].filter((a) => a.hidden).map((a) => a.getAttribute('href'));
+    eye.click();
+    await settle();
+    result.changes.push({
+      id: section.id,
+      off,
+      hiddenNav,
+      restored: !section.classList.contains('pz-off') && !nav[i].hidden,
+    });
+  }
+  // Moving a section must also move its navigation link.
+  if (sections.length > 1) {
+    sections[0].querySelector('.pz-down').click();
+    await settle();
+    result.movedSections = [...document.querySelectorAll('main > section')].map((section) => section.id);
+    result.movedNav = [...document.querySelectorAll('#bnav a')].map((a) => a.getAttribute('href'));
+  }
+  return result;
+}
+
+async function runBrowser(chrome, state, { inject = '', path: urlPath = '/', waitMs = 1200, visibility = 'visible', inspectNavigation = false } = {}) {
   const tab = await openTab(chrome.port);
   try {
     let source = inject;
@@ -629,7 +746,18 @@ async function runBrowser(chrome, state, { inject = '', path: urlPath = '/', wai
       returnByValue: true,
     });
     assert.equal(tab.exceptions.length, 0, tab.exceptions.join('\n'));
-    return JSON.parse(snap.result.value);
+    const result = JSON.parse(snap.result.value);
+    if (inspectNavigation) {
+      const inspected = await tab.cdp.send('Runtime.evaluate', {
+        expression: '(' + inspectPageNavigation.toString() + ')().then(JSON.stringify)',
+        awaitPromise: true,
+        returnByValue: true,
+      });
+      assert.equal(tab.exceptions.length, 0, tab.exceptions.join('\n'));
+      assert.equal(inspected.exceptionDetails, undefined, JSON.stringify(inspected.exceptionDetails));
+      result.navigation = JSON.parse(inspected.result.value);
+    }
+    return result;
   } finally {
     tab.close();
   }
@@ -644,8 +772,9 @@ test('browser: normal tab, standalone modes, errors, foreground, archives', { ti
     chrome = await startChrome();
     state.hits.length = 0;
     state.probe = 'newer';
-    const normal = await runBrowser(chrome, state, { waitMs: 800 });
-    assert.match(normal.stand, /09:43|Stand:/);
+    const normal = await runBrowser(chrome, state, { waitMs: 800, inspectNavigation: true });
+    checkNavigation(normal.navigation);
+    assert.match(normal.stand, /^Stand:/);
     assert.equal(normal.stand.replace(/\s+/g, ' ').trim(), publishedStand);
     assert.equal(new URL(normal.href).search, '');
     assert.equal(normal.hiddenBtn, false);
@@ -711,7 +840,7 @@ test('browser: normal tab, standalone modes, errors, foreground, archives', { ti
     state.probe = 'newer';
     const archived = await runBrowser(chrome, state, {
       inject: IOS,
-      path: '/archiv/2026-19-mexiko-mexiko-stadt.html',
+      path: '/archiv/' + encodeURIComponent(archiveBrowserFile),
       waitMs: 800,
     });
     assert.equal(archived.href.includes('pp-rev'), false);
@@ -730,7 +859,7 @@ test('browser: normal tab, standalone modes, errors, foreground, archives', { ti
       await tab.cdp.send('Page.navigate', { url: `http://127.0.0.1:${state.port}/` });
       await loaded;
       await tab.cdp.send('Runtime.evaluate', {
-        expression: `localStorage.setItem('pushpush.ansicht.v1', ${JSON.stringify('{"order":["wetter"],"hidden":["fia"]}')})`,
+        expression: `localStorage.setItem('pushpush.ansicht.v1', ${JSON.stringify(savedView)})`,
       });
       release();
       await new Promise((r) => setTimeout(r, 1500));
@@ -738,7 +867,7 @@ test('browser: normal tab, standalone modes, errors, foreground, archives', { ti
         expression: `localStorage.getItem('pushpush.ansicht.v1')`,
         returnByValue: true,
       });
-      assert.equal(kept.result.value, '{"order":["wetter"],"hidden":["fia"]}');
+      assert.equal(kept.result.value, savedView);
       const href = await tab.cdp.send('Runtime.evaluate', { expression: 'location.href', returnByValue: true });
       assert.match(href.result.value, /pp-rev=/);
       assert.equal(tab.exceptions.length, 0, tab.exceptions.join('\n'));
